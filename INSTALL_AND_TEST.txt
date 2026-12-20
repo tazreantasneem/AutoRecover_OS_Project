@@ -1,0 +1,86 @@
+AUTORECOVER — INSTALLATION AND DEMONSTRATION
+
+REQUIREMENTS
+- Windows 10 or Windows 11 recommended
+- Python 3.9+
+- pip
+
+INSTALL
+1. Extract the complete project folder.
+2. Open PowerShell in the AutoRecover folder.
+3. Run:
+   py -m venv .venv
+   .venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+4. Start the app:
+   python main.py
+   (or double-click run_autorecover.bat)
+
+WORKSPACES
+1. Live Monitor: supervise one application launched by AutoRecover. Choose Transaction Processing or File Processing.
+2. Diagnostics & Recovery: incident history, failure diagnosis, recurring patterns, settings, reports and optimization data.
+3. Windows Processes: browse real Windows processes and observe a selected process. This is read-only for arbitrary processes.
+4. Failure Laboratory: launch the transaction, file-processing or memory-pressure scenario described below.
+
+SCENARIO 1 — TRANSACTION PROCESSING & RECOVERY
+1. Open Failure Laboratory.
+2. Click Launch transaction application.
+3. In the transaction window, click Process transaction.
+4. While the transaction is processing, click Simulate application crash OR Simulate application hang.
+5. AutoRecover should detect the failure and restart the transaction application.
+6. The relaunched application reads its durable journal and reconciles any transaction left in PROCESSING state.
+7. Verify that the transaction is COMPLETED and appears only once in the ledger.
+
+SCENARIO 2 — RESUMABLE FILE PROCESSING
+1. Open Failure Laboratory.
+2. Click Launch file-processing application.
+3. Click Create 32 MB demo file (or Choose input file and select a file you own).
+4. Click Start / Resume processing.
+5. While processing is active, click Simulate application crash OR Simulate application hang.
+6. AutoRecover should detect the failure and restart the file-processing application.
+7. If the checkpoint is valid and the source file is unchanged, the application automatically resumes from the last committed chunk.
+8. Verify the checkpoint offset and completed chunk count continue increasing.
+
+REAL WINDOWS PROCESS OBSERVATION
+1. Open Windows Processes.
+2. Click Refresh list.
+3. Search by application name or PID if needed.
+4. Select a process and click Monitor selected.
+5. Observe CPU, memory, thread count, status and available GUI responsiveness information.
+6. Click Stop observation when finished. This does not close the selected application.
+
+SAFETY
+- The real-process explorer is read-only for arbitrary processes.
+- Only the child application launched by AutoRecover is eligible for automatic restart.
+- Use failure-injection buttons only inside the transaction and file-processing demo applications.
+- The transaction application uses mock credits only; it is not connected to a payment service.
+- The file processor reads the source file and stores checkpoint/hash metadata; it does not modify the source.
+- Recovery resumes application-level journal/checkpoint state, not arbitrary operating-system process memory.
+
+TESTS
+Run:
+   python -m unittest discover -s tests -v
+
+Record real timing and resource measurements from your own Windows computer. Do not claim performance gains without repeated measurements.
+
+
+SCENARIO 3 — MEMORY PRESSURE / RESOURCE-LIMIT RECOVERY
+1. Open Failure Laboratory.
+2. Launch “Memory Pressure & Resource-Limit Recovery”.
+3. In the new window, click “Start controlled memory test”.
+4. The demo allocates memory gradually in small chunks (bounded to 48 MiB extra).
+5. AutoRecover establishes the worker's startup RSS baseline, then arms a 35 MB additional-RSS threshold only while this explicit test is active.
+6. It records a resource warning at threshold crossing. Only if the threshold remains exceeded for the configured sustain period does it record a confirmed failure and restart the worker.
+7. The replacement opens in safe low-memory mode and does not repeat the allocation automatically.
+8. Click “Reset test for another run” to reset the demo state before a later run.
+
+Safety: this test monitors the demo process only. It does not try to exhaust the computer’s RAM.
+
+
+FINAL ENGINEERING NOTES
+- Transaction recovery rolls back pre-authorization stages and commits only payment-authorized/ready-to-commit stages.
+- File resume validates file size, modification time and a sampled SHA-256 edge fingerprint.
+- Memory Lab uses a 35 MB additional-RSS threshold above startup baseline and a 48 MiB extra-allocation safety cap.
+- Resource warnings and confirmed failures are counted separately.
+- Recovery events record process RSS before/after and system available RAM before/after when the platform exposes those metrics.
+- Run the full unit suite and then the Windows end-to-end checklist in docs/FINAL_AUDIT_AND_SUBMISSION.md.
