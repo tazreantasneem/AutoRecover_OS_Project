@@ -1,0 +1,34 @@
+[
+  {
+    "timestamp": "2026-12-20T03:52:48+06:00",
+    "pid": 17632,
+    "exit_code": 23,
+    "failure_type": "unexpected_process_termination",
+    "application": "transaction_app",
+    "reason": "Process exited unexpectedly with code 23"
+  },
+  {
+    "timestamp": "2026-12-20T14:32:22+06:00",
+    "pid": 21964,
+    "exit_code": 24,
+    "failure_type": "unexpected_process_termination",
+    "application": "file_processing_app",
+    "reason": "Process exited unexpectedly with code 24"
+  },
+  {
+    "timestamp": "2026-12-20T17:37:04+06:00",
+    "pid": 33476,
+    "exit_code": 23,
+    "failure_type": "unexpected_process_termination",
+    "application": "transaction_app",
+    "reason": "Process exited unexpectedly with code 23"
+  },
+  {
+    "timestamp": "2026-12-20T17:39:51+06:00",
+    "pid": 31680,
+    "exit_code": 24,
+    "failure_type": "unexpected_process_termination",
+    "application": "file_processing_app",
+    "reason": "Process exited unexpectedly with code 24"
+  }
+]

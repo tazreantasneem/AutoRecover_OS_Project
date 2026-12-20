@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "transactions": [
+    {
+      "id": "TX-1797717167311-0001",
+      "amount": 125.0,
+      "status": "ROLLED_BACK",
+      "stage": "reconciled_rollback",
+      "created_at": 1797717167.311307,
+      "reconciled_at": 1797717170.5400026,
+      "recovery_note": "Rolled back because payment authorization was not reached; no external payment side effect is assumed in this demo."
+    },
+    {
+      "id": "TX-1797762648259-0002",
+      "amount": 125.0,
+      "status": "COMPLETED",
+      "stage": "committed",
+      "created_at": 1797762648.2597234,
+      "reconciled_at": 1797762653.614011
+    },
+    {
+      "id": "TX-1797762664602-0003",
+      "amount": 125.0,
+      "status": "ROLLED_BACK",
+      "stage": "reconciled_rollback",
+      "created_at": 1797762664.602233,
+      "reconciled_at": 1797762673.6915152,
+      "recovery_note": "Rolled back because payment authorization was not reached; no external payment side effect is assumed in this demo."
+    },
+    {
+      "id": "TX-1797766621268-0004",
+      "amount": 125.0,
+      "status": "ROLLED_BACK",
+      "stage": "reconciled_rollback",
+      "created_at": 1797766621.268241,
+      "reconciled_at": 1797766626.104896,
+      "recovery_note": "Rolled back because payment authorization was not reached; no external payment side effect is assumed in this demo."
+    },
+    {
+      "id": "TX-1797766640754-0005",
+      "amount": 125.0,
+      "status": "ROLLED_BACK",
+      "stage": "reconciled_rollback",
+      "created_at": 1797766640.7540667,
+      "reconciled_at": 1797766650.280809,
+      "recovery_note": "Rolled back because payment authorization was not reached; no external payment side effect is assumed in this demo."
+    }
+  ],
+  "ledger": [
+    {
+      "transaction_id": "TX-1797762648259-0002",
+      "amount": 125.0,
+      "committed_at": 1797762653.614006
+    }
+  ],
+  "next_number": 6,
+  "recovery_log": [
+    {
+      "transaction_id": "TX-1797717167311-0001",
+      "action": "ROLLED_BACK_BEFORE_AUTHORIZATION",
+      "original_stage": "validated",
+      "timestamp": 1797717170.5400052
+    },
+    {
+      "transaction_id": "TX-1797762664602-0003",
+      "action": "ROLLED_BACK_BEFORE_AUTHORIZATION",
+      "original_stage": "validated",
+      "timestamp": 1797762673.6915188
+    },
+    {
+      "transaction_id": "TX-1797766621268-0004",
+      "action": "ROLLED_BACK_BEFORE_AUTHORIZATION",
+      "original_stage": "funds_reserved",
+      "timestamp": 1797766626.1049
+    },
+    {
+      "transaction_id": "TX-1797766640754-0005",
+      "action": "ROLLED_BACK_BEFORE_AUTHORIZATION",
+      "original_stage": "validated",
+      "timestamp": 1797766650.2808142
+    }
+  ]
+}

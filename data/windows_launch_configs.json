@@ -1,0 +1,20 @@
+{
+  "c:\\users\\asus\\appdata\\local\\programs\\python\\python313\\python.exe": {
+    "executable": "C:\\Users\\Asus\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "arguments": [
+      "C:\\Users\\Asus\\Downloads\\baal_last\\AutoRecover\\crash_test.py"
+    ],
+    "working_directory": "C:\\Users\\Asus\\Downloads\\baal_last\\AutoRecover",
+    "authorized": true,
+    "registered_at": 1797717083.9994495
+  },
+  "c:\\program files\\windowsapps\\microsoft.windowsnotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\notepad\\notepad.exe": {
+    "executable": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
+    "arguments": [
+      "/SESSION:Kbexsx0JuU2YuxoqdEdEmAAAAAABFAAB/IgAAB0JuU10AwAAAAAAAA=="
+    ],
+    "working_directory": "C:\\WINDOWS\\system32",
+    "authorized": true,
+    "registered_at": 1797766381.5894938
+  }
+}

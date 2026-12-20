@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "pressure_test_started": true,
+  "pressure_test_recovered": true,
+  "status": "RECOVERED",
+  "last_allocated_mb": 38
+}
